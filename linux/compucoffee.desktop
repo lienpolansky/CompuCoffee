@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CompuCoffee
+Comment=Keep your computer awake
+Exec=compucoffee
+Icon=compucoffee
+Categories=Utility;
+StartupWMClass=compucoffee

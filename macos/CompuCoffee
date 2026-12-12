@@ -1,0 +1,22 @@
+#!/bin/bash
+# Keeps the Mac awake with the built-in `caffeinate` until the popup is closed.
+
+ICON="$(cd "$(dirname "$0")/../Resources" && pwd)/AppIcon.icns"
+
+# -d display, -i idle, -m disk, -s system on AC, -u user active
+# -w ties caffeinate to this script, so it can never outlive the app.
+caffeinate -dimsu -w $$ &
+CAFFEINATE_PID=$!
+trap 'kill "$CAFFEINATE_PID" 2>/dev/null' EXIT
+
+# Blocks until the button is clicked.
+osascript - "$ICON" <<'APPLESCRIPT' >/dev/null
+on run argv
+    display dialog "CompuCoffee is ACTIVE
+Your Mac will stay awake." ¬
+        buttons {"Stop Keep-Awake"} ¬
+        default button "Stop Keep-Awake" ¬
+        with title "CompuCoffee" ¬
+        with icon (POSIX file (item 1 of argv))
+end run
+APPLESCRIPT
